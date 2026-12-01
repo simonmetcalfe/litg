@@ -56,6 +56,7 @@ export const ticketTiers: TicketTier[] = [
     dates: '1 Nov – 30 Nov 2026',
     adult: { price: '£100', saving: '£20 off' },
     child: { price: '£20', saving: '£15 off' },
+    soldOut: true,
   },
   {
     name: 'Full Price',
