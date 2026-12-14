@@ -1,14 +1,17 @@
 ---
+/** Use the object form with a CSS object-position (e.g. "top", "50% 30%") when the default centre crop cuts off something important. */
+type CarouselImage = string | { src: string; position: string };
+
 interface Section {
   label: string;
-  images: string[];
+  images: CarouselImage[];
 }
 
 interface Props {
   /** Sectioned mode — each section gets a tab. */
   sections?: Section[];
   /** Simple mode — flat image list, no tabs. */
-  images?: string[];
+  images?: CarouselImage[];
   altPrefix?: string;
   /** Applied to the slide-track wrapper (border, shadow, rounding, etc.) */
   class?: string;
@@ -30,14 +33,15 @@ const sections: Section[] = rawSections ?? (rawImages ? [{ label: '', images: ra
 const showTabs = sections.length > 1;
 
 // Build flat slide list and section-start indices
-interface Slide { src: string; alt: string; sectionIdx: number; }
+interface Slide { src: string; alt: string; sectionIdx: number; position?: string; }
 const slides: Slide[] = [];
 const sectionStarts: number[] = [];
 
 sections.forEach((sec, si) => {
   sectionStarts.push(slides.length);
-  sec.images.forEach((src, ii) => {
-    slides.push({ src, alt: `${altPrefix} ${ii + 1}`, sectionIdx: si });
+  sec.images.forEach((image, ii) => {
+    const { src, position } = typeof image === 'string' ? { src: image, position: undefined } : image;
+    slides.push({ src, alt: `${altPrefix} ${ii + 1}`, sectionIdx: si, position });
   });
 });
 ---
@@ -75,6 +79,7 @@ sections.forEach((sec, si) => {
             src={asset(slide.src)}
             alt={slide.alt}
             class="w-full h-full object-cover"
+            style={slide.position && `object-position: ${slide.position}`}
             loading={i === 0 ? 'eager' : 'lazy'}
           />
         </div>

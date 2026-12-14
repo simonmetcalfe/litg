@@ -1,3 +1,6 @@
+// Content still to be confirmed or brought back is listed in ./content-todo.md.
+// Read it before every update, and remind the person asking about the open items.
+
 // ── Navigation / section headings ────────────────────────
 // Single source of truth: heading drives the section h2; label drives the nav tab.
 // Keep label short enough to fit the desktop nav bar.
@@ -25,6 +28,72 @@ export const navLinks: NavLink[] = [
 export const sectionHeadings = Object.fromEntries(
   navLinks.filter(l => l.href.startsWith('#')).map(l => [l.href.slice(1), l.heading])
 ) as Record<string, string>;
+
+// ── Lineup (draft — more acts to be added, some may change) ──
+export interface Band {
+  name: string;
+  /** Leave out about, style and photo until confirmed: the card then says "More info coming soon" */
+  about?: string;
+  style?: string;
+  photo?: string;
+  listen?: { href: string; label: string };
+}
+
+export const lineupBands: Band[] = [
+  { name: "MonkeyFist" },
+  {
+    name: "Fukushima Dolphin",
+    about: "Brighton duo blending swirling guitars with driving rhythms and psychedelic production.",
+    style: "Indie / Rock / Electronic",
+    photo: "photos_bands/band_fukushima_dolphin.jpeg",
+    listen: { href: "https://open.spotify.com/artist/6AdQ6qTDQo6wPcBYJ6zQfj", label: "Listen on Spotify" },
+  },
+  {
+    name: "Liv Sangster",
+    about: "Brighton multi-instrumentalist releasing freestyle-driven material across voice, beatbox, and layered textures.",
+    style: "Dream-pop / Hip-hop / Beatbox",
+    photo: "photos_bands/band_liv_sangster.jpeg",
+    listen: { href: "https://open.spotify.com/artist/4FCuIRaeCVFJEwfR9e9INY", label: "Listen on Spotify" },
+  },
+  {
+    name: "Kimosabe",
+    about: "Female-fronted band rooted in UK sound-system culture — regulars on the local festival circuit.",
+    style: "Dub / Funk / Ska / Punk",
+    photo: "photos_bands/band_kimosabe.jpeg",
+  },
+  { name: "Jaws Of Experience" },
+  {
+    name: "Maii & The Shenanigans",
+    about: "Biarritz-born Brighton act blending dreamy trip-hop with rock energy and jazz-tinged, poetic songwriting.",
+    style: "Trip-hop / Rock / Jazz",
+    photo: "photos_bands/band_maii_and_the_shenanigans.jpeg",
+    listen: { href: "https://open.spotify.com/artist/1HDDMpc2ncTw3eosYutXvs", label: "Listen on Spotify" },
+  },
+  {
+    name: "Dark Habit",
+    about: "Brighton-based duo playing keys, acoustic guitar, and singing upbeat sad songs.",
+    style: "Acoustic / Indie Folk",
+    photo: "photos_bands/band_dark_habit.jpeg",
+  },
+  {
+    name: "Howdo Bean & The Dinos",
+    about: "Scottish children's entertainment act with catchy dinosaur songs, dancing games, and costumed dinos joining the fun.",
+    style: "Children's Music / Acoustic / Family",
+    photo: "photos_bands/band_howdo_bean_and_the_dinos.jpeg",
+    listen: { href: "https://howdobean.bandcamp.com", label: "Listen on Bandcamp" },
+  },
+];
+
+export const lineupDjs = [
+  "Rogan Josh",
+  "AD:Verse",
+  "Lanx",
+  "Jamma Gold",
+  "The Milkman",
+  "Grillo",
+  "Steve Perrett",
+  "Vik",
+];
 
 // ── Tickets ──────────────────────────────────────────────
 export const ticketUrl =
@@ -100,6 +169,11 @@ export const venuePhotoSections = [
       "photos_venue/main_stage_2.jpeg",
       "photos_venue/main_stage_3.jpeg",
       "photos_venue/main_stage_4.jpeg",
+      { src: "photos_venue/main_stage_5.jpeg", position: "50% 30%" },
+      "photos_venue/main_stage_6.jpeg",
+      "photos_venue/main_stage_7.jpeg",
+      "photos_venue/main_stage_8.jpeg",
+      "photos_venue/main_stage_9.jpg",
     ],
   },
   {
@@ -159,6 +233,8 @@ export const accommodationPhotoSections = [
 // ── Activities & Food ─────────────────────────────────────
 export interface ActivityItem {
   text: string;
+  /** Optional short label shown as a pill next to the title */
+  badge?: string;
   /** Optional in-page or external href wrapping the title */
   href?: string;
   /** One schedule line per day — rendered in muted grey under the title */
@@ -181,9 +257,39 @@ export interface ActivityCategory {
   items: ActivityItem[];
 }
 
-// Activity photo carousel — flat list (add more as photos land).
-export const activityPhotos = [
-  "photos_activities/kids_cinema.jpeg",
+// Activity photo carousel — one button per category, named after the photo files.
+export const activityPhotoSections = [
+  {
+    label: 'Bouncy Castle',
+    images: [
+      "photos_activities/bouncy_castle.jpg",
+    ],
+  },
+  {
+    label: 'Fire Pit & Maze',
+    images: [
+      "photos_activities/fire_pit_maze_1.jpeg",
+    ],
+  },
+  {
+    label: 'Kids Cinema',
+    images: [
+      "photos_activities/kids_cinema.jpeg",
+    ],
+  },
+  {
+    label: 'Sauna',
+    images: [
+      "photos_activities/sauna_1.jpeg",
+      { src: "photos_activities/sauna_2.jpeg", position: "top" },
+    ],
+  },
+  {
+    label: 'Wellness',
+    images: [
+      "photos_activities/wellness_1.jpg",
+    ],
+  },
 ];
 
 export const activityCategories: ActivityCategory[] = [
@@ -193,7 +299,7 @@ export const activityCategories: ActivityCategory[] = [
     title: "Entertainment",
     accent: "orange",
     items: [
-      { text: "Live music and DJS all weekend" },
+      { text: "Live music and DJs all weekend" },
       { text: "Acoustic Fireside Jamming" },
       { text: "Fire dancing or LED show" },
       { text: "Fire maze" },
@@ -205,7 +311,7 @@ export const activityCategories: ActivityCategory[] = [
     title: "Kids",
     accent: "yellow",
     items: [
-      { text: "Kids Cinema", href: "#kids-cinema" },
+      { text: "Kids Cinema" },
       { text: "Kids Disco" },
       { text: "Bouncy Castle & Ball Pit" },
       { text: "Games & Treasure Hunt" },
@@ -218,13 +324,17 @@ export const activityCategories: ActivityCategory[] = [
     title: "Health & Wellbeing",
     accent: "yellow",
     intro:
-      "We're still putting together the 2027 wellbeing programme. Last year we had the following, and we hope to bring back many of the same activities — and more:",
+      "Here's what we're planning for 2027 so far — and more to come:",
     newsletterNudge: true,
     items: [
       { text: "Yoga" },
-      { text: "Meditation & sound bath" },
-      { text: "Movement, stretch and Myofascia Release" },
       { text: "Massage" },
+      {
+        text: "Sauna & Plunge Pool",
+        badge: "New for 2027!",
+        links: [{ href: "https://www.banyamasters.com/", label: "from Banya Masters" }],
+      },
+      { text: "Treatments (more info coming soon)" },
     ],
   },
   {
@@ -239,11 +349,6 @@ export const activityCategories: ActivityCategory[] = [
     ],
   },
 ];
-
-export const cafeBarMenu = {
-  intro: "Fuel up at the on-site cafe and bar.",
-  snacksNote: "Please bring a few snacks for out-of-hours eating.",
-};
 
 // ── Good to Know ──────────────────────────────────────────
 export interface GoodToKnowItem {
@@ -278,7 +383,7 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
       { emoji: '🚰', text: 'Drinking water is available across the site.' },
       { emoji: '🚿', text: 'Hot showers and baby changing facilities are free for all guests.' },
       { emoji: '🧼', text: 'Washing-up stations are available.' },
-      { emoji: '⚡', text: 'Electric hookups (IEC 60309 blue plug) are available across the site for £30 for the weekend. You\'ll need a 3-pin mains adaptor — tokens available at the bar.' },
+      { emoji: '⚡', text: 'Electric hookups (IEC 60309 blue plug) are available across the site for £35 for the weekend. You\'ll need a 3-pin mains adaptor — tokens available at the bar.' },
       { emoji: '🚘', text: 'Unfortunately we cannot arrange electric car charging. Please don\'t charge EVs from the campsite hookups — it will cause a power outage across the site.' },
     ],
   },
@@ -294,7 +399,9 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
     items: [
       { emoji: '🧖', text: 'The wood-fired hot tub is free.  Children must be accompanied by an adult at all times.' },
       { emoji: '🧘', text: 'Yoga sessions are free (please bring your own mat if you\'d like to join in).' },
-      { emoji: '💆', text: 'Massage — £20 for 20 minutes, £40 for 40 minutes (card or cash).' },
+      { emoji: '💆', text: 'Massage — price TBC.' },
+      { emoji: '♨️', text: 'Sauna & plunge pool — price TBC.' },
+      { emoji: '🌿', text: 'Treatments — price TBC.' },
     ],
   },
   {
