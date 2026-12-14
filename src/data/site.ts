@@ -292,7 +292,7 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
   {
     title: 'Wellness & Activities',
     items: [
-      { emoji: '🧖', text: 'The wood-fired hot tub if free.  Children must be accompanied by an adult at all times.' },
+      { emoji: '🧖', text: 'The wood-fired hot tub is free.  Children must be accompanied by an adult at all times.' },
       { emoji: '🧘', text: 'Yoga sessions are free (please bring your own mat if you\'d like to join in).' },
       { emoji: '💆', text: 'Massage — £20 for 20 minutes, £40 for 40 minutes (card or cash).' },
     ],
@@ -309,7 +309,7 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
     title: 'What to Pack',
     items: [
       { emoji: '🧥', text: 'Temperatures drop in the evenings - pack warm layers, extra blankets, and base layers for sleeping.' },
-      { emoji: '🩱', text: 'Don\t forget your swimwear for the hot tub!' },
+      { emoji: '🩱', text: 'Don\'t forget your swimwear for the hot tub!' },
     ],
   },
 ];
