@@ -1,18 +1,14 @@
 ---
 import NewsletterNudge from './NewsletterNudge.astro';
 import { contactEmail, instagramHandle, instagramUrl, lineupBands, lineupDjs, sectionHeadings } from '../data/site';
-
-const lineupGroups = [
-  { title: 'Bands', names: lineupBands },
-  { title: 'DJs', names: lineupDjs },
-];
+import { asset } from '../utils';
 
 const linkClass =
   'text-lotg-yellow underline underline-offset-4 decoration-lotg-yellow/40 hover:decoration-lotg-yellow transition-colors';
 ---
 
 <section id="lineup" class="bg-lotg-dark py-20 px-4 md:px-8 lg:px-16">
-  <div class="max-w-3xl mx-auto text-center">
+  <div class="max-w-4xl mx-auto text-center">
 
     <!-- Section heading -->
     <h2 class="font-bangers text-lotg-blue section-h2 tracking-wider text-outline-lg leading-none mb-10">
@@ -23,25 +19,48 @@ const linkClass =
       Here's our lineup for 2027 so far. Acts may change, and there's more to be announced!
     </p>
 
-    <div class="space-y-12 mb-12">
-      {lineupGroups.map(group => (
-        <div>
-          <h3 class="font-bangers text-lotg-yellow text-4xl md:text-5xl tracking-wider mb-6">
-            {group.title}
-          </h3>
-          <ul class="flex flex-wrap justify-center gap-3">
-            {group.names.map(name => (
-              <li class="bg-lotg-card border border-lotg-blue/30 rounded-full px-5 py-2 font-bangers text-lotg-offwhite text-xl tracking-wide">
-                {name}
-              </li>
-            ))}
-            <li class="px-5 py-2 font-bangers text-lotg-offwhite/60 text-xl tracking-wide">
-              …and more
-            </li>
-          </ul>
-        </div>
+    <!-- Bands -->
+    <h3 class="font-bangers text-lotg-yellow text-4xl md:text-5xl tracking-wider mb-6">Bands</h3>
+    <ul class="grid md:grid-cols-2 gap-4 text-left">
+      {lineupBands.map(band => (
+        <li class="flex items-start gap-4 bg-lotg-card border border-lotg-blue/30 rounded-3xl p-5">
+          {band.photo ? (
+            <img
+              src={asset(band.photo)}
+              alt={band.name}
+              loading="lazy"
+              class="w-20 h-20 shrink-0 rounded-full object-cover border border-lotg-blue/30"
+            />
+          ) : (
+            <span class="w-20 h-20 shrink-0 rounded-full bg-lotg-dark/50 border border-lotg-blue/30 flex items-center justify-center text-3xl" aria-hidden="true">🎸</span>
+          )}
+          <div class="min-w-0">
+            <h4 class="font-bangers text-lotg-offwhite text-2xl tracking-wide leading-tight">{band.name}</h4>
+            {band.style && <p class="mt-1 text-lotg-yellow text-sm tracking-wide">{band.style}</p>}
+            <p class={`mt-2 text-sm leading-relaxed ${band.about ? 'text-lotg-offwhite/80' : 'text-lotg-offwhite/60'}`}>
+              {band.about ?? 'More info coming soon'}
+            </p>
+            {band.listen && (
+              <a href={band.listen.href} target="_blank" rel="noopener noreferrer" class={`mt-2 inline-block text-sm ${linkClass}`}>
+                {band.listen.label}
+              </a>
+            )}
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
+    <p class="mt-4 font-bangers text-lotg-offwhite/60 text-xl tracking-wide">…and more</p>
+
+    <!-- DJs -->
+    <h3 class="mt-12 font-bangers text-lotg-yellow text-4xl md:text-5xl tracking-wider mb-6">DJs</h3>
+    <ul class="flex flex-wrap justify-center gap-3 mb-12">
+      {lineupDjs.map(name => (
+        <li class="bg-lotg-card border border-lotg-blue/30 rounded-full px-5 py-2 font-bangers text-lotg-offwhite text-xl tracking-wide">
+          {name}
+        </li>
+      ))}
+      <li class="px-5 py-2 font-bangers text-lotg-offwhite/60 text-xl tracking-wide">…and more</li>
+    </ul>
 
     <div class="text-lotg-offwhite text-lg leading-relaxed">
       <p>

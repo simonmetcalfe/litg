@@ -30,15 +30,58 @@ export const sectionHeadings = Object.fromEntries(
 ) as Record<string, string>;
 
 // ── Lineup (draft — more acts to be added, some may change) ──
-export const lineupBands = [
-  "MonkeyFist",
-  "Fukushima Dolphin",
-  "Liv Sangster",
-  "Kimosabe",
-  "Jaws Of Experience",
-  "Maii & The Shenanigans",
-  "Dark Habit",
-  "Howdo Bean & The Dinos",
+export interface Band {
+  name: string;
+  /** Leave out about, style and photo until confirmed: the card then says "More info coming soon" */
+  about?: string;
+  style?: string;
+  photo?: string;
+  listen?: { href: string; label: string };
+}
+
+export const lineupBands: Band[] = [
+  { name: "MonkeyFist" },
+  {
+    name: "Fukushima Dolphin",
+    about: "Brighton duo blending swirling guitars with driving rhythms and psychedelic production.",
+    style: "Indie / Rock / Electronic",
+    photo: "photos_bands/band_fukushima_dolphin.jpeg",
+    listen: { href: "https://open.spotify.com/artist/6AdQ6qTDQo6wPcBYJ6zQfj", label: "Listen on Spotify" },
+  },
+  {
+    name: "Liv Sangster",
+    about: "Brighton multi-instrumentalist releasing freestyle-driven material across voice, beatbox, and layered textures.",
+    style: "Dream-pop / Hip-hop / Beatbox",
+    photo: "photos_bands/band_liv_sangster.jpeg",
+    listen: { href: "https://open.spotify.com/artist/4FCuIRaeCVFJEwfR9e9INY", label: "Listen on Spotify" },
+  },
+  {
+    name: "Kimosabe",
+    about: "Female-fronted band rooted in UK sound-system culture — regulars on the local festival circuit.",
+    style: "Dub / Funk / Ska / Punk",
+    photo: "photos_bands/band_kimosabe.jpeg",
+  },
+  { name: "Jaws Of Experience" },
+  {
+    name: "Maii & The Shenanigans",
+    about: "Biarritz-born Brighton act blending dreamy trip-hop with rock energy and jazz-tinged, poetic songwriting.",
+    style: "Trip-hop / Rock / Jazz",
+    photo: "photos_bands/band_maii_and_the_shenanigans.jpeg",
+    listen: { href: "https://open.spotify.com/artist/1HDDMpc2ncTw3eosYutXvs", label: "Listen on Spotify" },
+  },
+  {
+    name: "Dark Habit",
+    about: "Brighton-based duo playing keys, acoustic guitar, and singing upbeat sad songs.",
+    style: "Acoustic / Indie Folk",
+    photo: "photos_bands/band_dark_habit.jpeg",
+  },
+  {
+    name: "Howdo Bean & The Dinos",
+    about: "Scottish children's entertainment act with catchy dinosaur songs, dancing games, and costumed dinos joining the fun.",
+    style: "Children's Music / Acoustic / Family",
+    photo: "photos_bands/band_howdo_bean_and_the_dinos.jpeg",
+    listen: { href: "https://howdobean.bandcamp.com", label: "Listen on Bandcamp" },
+  },
 ];
 
 export const lineupDjs = [

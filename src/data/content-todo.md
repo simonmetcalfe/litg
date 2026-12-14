@@ -23,3 +23,4 @@ Both are still going ahead in 2027, so keep the "Activities & Food" heading. The
 - [ ] **Sauna & Plunge Pool**: price. Shown in Good to Know.
 - [ ] **Treatments**: which treatments, and the prices. Shown in Health & Wellbeing and in Good to Know.
 - [ ] **Electric hookup**: how people get one. Good to Know says "tokens available at the bar", but the ticket shop says to book in advance and collect a tag at the gate. Ask the organiser which is right for 2027, then correct Good to Know if needed. The price is settled at £35.
+- [ ] **MonkeyFist** and **Jaws Of Experience**: a short description, style and a Spotify or Bandcamp link for each. They weren't in the 2026 lineup. Their cards in the Lineup section say "More info coming soon" until `about` is added in `src/data/site.ts`.
