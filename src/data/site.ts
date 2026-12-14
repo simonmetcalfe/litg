@@ -255,6 +255,8 @@ export interface ActivityCategory {
 // Activity photo carousel — flat list (add more as photos land).
 export const activityPhotos = [
   "photos_activities/kids_cinema.jpeg",
+  "photos_activities/sauna_1.jpeg",
+  { src: "photos_activities/sauna_2.jpeg", position: "top" as const },
 ];
 
 export const activityCategories: ActivityCategory[] = [
@@ -294,7 +296,11 @@ export const activityCategories: ActivityCategory[] = [
     items: [
       { text: "Yoga" },
       { text: "Massage" },
-      { text: "Sauna & Plunge Pool", badge: "New for 2027!" },
+      {
+        text: "Sauna & Plunge Pool",
+        badge: "New for 2027!",
+        links: [{ href: "https://www.banyamasters.com/", label: "from Banya Masters" }],
+      },
       { text: "Treatments (more info coming soon)" },
     ],
   },
