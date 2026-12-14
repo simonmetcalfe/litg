@@ -1,0 +1,42 @@
+name: Scope guard
+
+# Enforces docs/claude-scope.md.
+# pull_request_target runs the version of this file on main, so a pull request
+# can't weaken its own check. Never check out or run pull request code here.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  scope-guard:
+    name: Scope guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare changed files with the allowed scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          if [ "$CHANGED" -gt 100 ]; then
+            echo "FAILED: $CHANGED files changed. The limit is 100."
+            exit 1
+          fi
+
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')
+
+          outside=$(grep -vE '^(src/|emails/|README\.md$)' <<< "$files" || true)
+          media=$(grep -iE '\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|tiff?|heic|mp4|mov|webm|ttf|otf|woff2?)$' <<< "$files" || true)
+
+          if [ -n "$outside$media" ]; then
+            echo "FAILED: these files are outside the scope in docs/claude-scope.md:"
+            printf '%s\n' "$outside" "$media" | sort -u | sed '/^$/d; s/^/  - /'
+            exit 1
+          fi
+          echo "All changed files are in scope."
