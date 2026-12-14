@@ -216,7 +216,7 @@ export const activityCategories: ActivityCategory[] = [
     title: "Entertainment",
     accent: "orange",
     items: [
-      { text: "Live music and DJS all weekend" },
+      { text: "Live music and DJs all weekend" },
       { text: "Acoustic Fireside Jamming" },
       { text: "Fire dancing or LED show" },
       { text: "Fire maze" },
