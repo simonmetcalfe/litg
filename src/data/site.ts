@@ -1,3 +1,6 @@
+// Content still to be confirmed or brought back is listed in ./content-todo.md.
+// Read it before every update, and remind the person asking about the open items.
+
 // ── Navigation / section headings ────────────────────────
 // Single source of truth: heading drives the section h2; label drives the nav tab.
 // Keep label short enough to fit the desktop nav bar.
@@ -182,6 +185,8 @@ export const accommodationPhotoSections = [
 // ── Activities & Food ─────────────────────────────────────
 export interface ActivityItem {
   text: string;
+  /** Optional short label shown as a pill next to the title */
+  badge?: string;
   /** Optional in-page or external href wrapping the title */
   href?: string;
   /** One schedule line per day — rendered in muted grey under the title */
@@ -228,7 +233,7 @@ export const activityCategories: ActivityCategory[] = [
     title: "Kids",
     accent: "yellow",
     items: [
-      { text: "Kids Cinema", href: "#kids-cinema" },
+      { text: "Kids Cinema" },
       { text: "Kids Disco" },
       { text: "Bouncy Castle & Ball Pit" },
       { text: "Games & Treasure Hunt" },
@@ -246,8 +251,8 @@ export const activityCategories: ActivityCategory[] = [
     items: [
       { text: "Yoga" },
       { text: "Massage" },
-      { text: "Sauna & Plunge Pool" },
-      { text: "Treatments (more coming soon)" },
+      { text: "Sauna & Plunge Pool", badge: "New for 2027!" },
+      { text: "Treatments (more info coming soon)" },
     ],
   },
   {
@@ -262,11 +267,6 @@ export const activityCategories: ActivityCategory[] = [
     ],
   },
 ];
-
-export const cafeBarMenu = {
-  intro: "Fuel up at the on-site cafe and bar.",
-  snacksNote: "Please bring a few snacks for out-of-hours eating.",
-};
 
 // ── Good to Know ──────────────────────────────────────────
 export interface GoodToKnowItem {
@@ -301,7 +301,7 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
       { emoji: '🚰', text: 'Drinking water is available across the site.' },
       { emoji: '🚿', text: 'Hot showers and baby changing facilities are free for all guests.' },
       { emoji: '🧼', text: 'Washing-up stations are available.' },
-      { emoji: '⚡', text: 'Electric hookups (IEC 60309 blue plug) are available across the site for £30 for the weekend. You\'ll need a 3-pin mains adaptor — tokens available at the bar.' },
+      { emoji: '⚡', text: 'Electric hookups (IEC 60309 blue plug) are available across the site for £35 for the weekend. You\'ll need a 3-pin mains adaptor — tokens available at the bar.' },
       { emoji: '🚘', text: 'Unfortunately we cannot arrange electric car charging. Please don\'t charge EVs from the campsite hookups — it will cause a power outage across the site.' },
     ],
   },
@@ -317,7 +317,7 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
     items: [
       { emoji: '🧖', text: 'The wood-fired hot tub is free.  Children must be accompanied by an adult at all times.' },
       { emoji: '🧘', text: 'Yoga sessions are free (please bring your own mat if you\'d like to join in).' },
-      { emoji: '💆', text: 'Massage — £20 for 20 minutes, £40 for 40 minutes (card or cash).' },
+      { emoji: '💆', text: 'Massage — price TBC.' },
       { emoji: '♨️', text: 'Sauna & plunge pool — price TBC.' },
       { emoji: '🌿', text: 'Treatments — price TBC.' },
     ],
