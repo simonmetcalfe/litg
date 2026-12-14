@@ -169,6 +169,11 @@ export const venuePhotoSections = [
       "photos_venue/main_stage_2.jpeg",
       "photos_venue/main_stage_3.jpeg",
       "photos_venue/main_stage_4.jpeg",
+      { src: "photos_venue/main_stage_5.jpeg", position: "50% 30%" },
+      "photos_venue/main_stage_6.jpeg",
+      "photos_venue/main_stage_7.jpeg",
+      "photos_venue/main_stage_8.jpeg",
+      "photos_venue/main_stage_9.jpg",
     ],
   },
   {
@@ -252,11 +257,39 @@ export interface ActivityCategory {
   items: ActivityItem[];
 }
 
-// Activity photo carousel — flat list (add more as photos land).
-export const activityPhotos = [
-  "photos_activities/kids_cinema.jpeg",
-  "photos_activities/sauna_1.jpeg",
-  { src: "photos_activities/sauna_2.jpeg", position: "top" as const },
+// Activity photo carousel — one button per category, named after the photo files.
+export const activityPhotoSections = [
+  {
+    label: 'Bouncy Castle',
+    images: [
+      "photos_activities/bouncy_castle.jpg",
+    ],
+  },
+  {
+    label: 'Fire Pit & Maze',
+    images: [
+      "photos_activities/fire_pit_maze_1.jpeg",
+    ],
+  },
+  {
+    label: 'Kids Cinema',
+    images: [
+      "photos_activities/kids_cinema.jpeg",
+    ],
+  },
+  {
+    label: 'Sauna',
+    images: [
+      "photos_activities/sauna_1.jpeg",
+      { src: "photos_activities/sauna_2.jpeg", position: "top" },
+    ],
+  },
+  {
+    label: 'Wellness',
+    images: [
+      "photos_activities/wellness_1.jpg",
+    ],
+  },
 ];
 
 export const activityCategories: ActivityCategory[] = [
