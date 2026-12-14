@@ -1,6 +1,11 @@
 ---
 import NewsletterNudge from './NewsletterNudge.astro';
-import { contactEmail, instagramHandle, instagramUrl, sectionHeadings } from '../data/site';
+import { contactEmail, instagramHandle, instagramUrl, lineupBands, lineupDjs, sectionHeadings } from '../data/site';
+
+const lineupGroups = [
+  { title: 'Bands', names: lineupBands },
+  { title: 'DJs', names: lineupDjs },
+];
 
 const linkClass =
   'text-lotg-yellow underline underline-offset-4 decoration-lotg-yellow/40 hover:decoration-lotg-yellow transition-colors';
@@ -14,16 +19,39 @@ const linkClass =
       {sectionHeadings['lineup']}
     </h2>
 
+    <p class="text-lotg-offwhite text-lg leading-relaxed mb-10">
+      Here's our lineup for 2027 so far. Acts may change, and there's more to be announced!
+    </p>
+
+    <div class="space-y-12 mb-12">
+      {lineupGroups.map(group => (
+        <div>
+          <h3 class="font-bangers text-lotg-yellow text-4xl md:text-5xl tracking-wider mb-6">
+            {group.title}
+          </h3>
+          <ul class="flex flex-wrap justify-center gap-3">
+            {group.names.map(name => (
+              <li class="bg-lotg-card border border-lotg-blue/30 rounded-full px-5 py-2 font-bangers text-lotg-offwhite text-xl tracking-wide">
+                {name}
+              </li>
+            ))}
+            <li class="px-5 py-2 font-bangers text-lotg-offwhite/60 text-xl tracking-wide">
+              …and more
+            </li>
+          </ul>
+        </div>
+      ))}
+    </div>
+
     <div class="space-y-5 text-lotg-offwhite text-lg leading-relaxed">
       <p>
-        We're still building the lineup for 2027. If you'd like to take part, please get in touch by
+        We're still adding to the lineup. If you'd like to take part, please get in touch by
         email at <a href={`mailto:${contactEmail}`} class={linkClass}>{contactEmail}</a>
         or on Instagram at
         <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>{instagramHandle}</a>.
       </p>
       <p>
-        Last year's lineup was awesome, and we're looking to invite many of our great acts back.
-        Take a look at the 2026 lineup to get a taste of what's to come.
+        Want a taste of what's to come? Take a look at last year's lineup.
       </p>
     </div>
 

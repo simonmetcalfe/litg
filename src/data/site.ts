@@ -26,6 +26,29 @@ export const sectionHeadings = Object.fromEntries(
   navLinks.filter(l => l.href.startsWith('#')).map(l => [l.href.slice(1), l.heading])
 ) as Record<string, string>;
 
+// ── Lineup (draft — more acts to be added, some may change) ──
+export const lineupBands = [
+  "MonkeyFist",
+  "Fukushima Dolphin",
+  "Liv Sangster",
+  "Kimosabe",
+  "Jaws Of Experience",
+  "Maii & The Shenanigans",
+  "Dark Habit",
+  "Howdo Bean & The Dinos",
+];
+
+export const lineupDjs = [
+  "Rogan Josh",
+  "AD:Verse",
+  "Lanx",
+  "Jamma Gold",
+  "The Milkman",
+  "Grillo",
+  "Steve Perrett",
+  "Vik",
+];
+
 // ── Tickets ──────────────────────────────────────────────
 export const ticketUrl =
   'https://www.outtograss.com/product-category/lost-in-the-grass-2027/';
@@ -218,13 +241,13 @@ export const activityCategories: ActivityCategory[] = [
     title: "Health & Wellbeing",
     accent: "yellow",
     intro:
-      "We're still putting together the 2027 wellbeing programme. Last year we had the following, and we hope to bring back many of the same activities — and more:",
+      "Here's what we're planning for 2027 so far — and more to come:",
     newsletterNudge: true,
     items: [
       { text: "Yoga" },
-      { text: "Meditation & sound bath" },
-      { text: "Movement, stretch and Myofascia Release" },
       { text: "Massage" },
+      { text: "Sauna & Plunge Pool" },
+      { text: "Treatments (more coming soon)" },
     ],
   },
   {
@@ -295,6 +318,8 @@ export const goodToKnowGroups: GoodToKnowGroup[] = [
       { emoji: '🧖', text: 'The wood-fired hot tub is free.  Children must be accompanied by an adult at all times.' },
       { emoji: '🧘', text: 'Yoga sessions are free (please bring your own mat if you\'d like to join in).' },
       { emoji: '💆', text: 'Massage — £20 for 20 minutes, £40 for 40 minutes (card or cash).' },
+      { emoji: '♨️', text: 'Sauna & plunge pool — price TBC.' },
+      { emoji: '🌿', text: 'Treatments — price TBC.' },
     ],
   },
   {
